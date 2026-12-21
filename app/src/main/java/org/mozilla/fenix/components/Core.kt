@@ -355,6 +355,9 @@ class Core(
 
         val middlewareList =
             listOf(
+                // Must precede EngineMiddleware (appended after this list) so private
+                // tabs get their own contextId before the engine session is created.
+                PrivateTabIsolationMiddleware(),
                 ProfileMarkerMiddleware(markerName = "BrowserStore", profiler = engine.profiler),
                 LogMiddleware(tag = "BrowserStore", shouldIncludeDetailedData = { Config.channel.isDebug }),
                 LastAccessMiddleware(),
