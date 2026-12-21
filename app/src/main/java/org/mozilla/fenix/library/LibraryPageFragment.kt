@@ -14,6 +14,7 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.browsingmode.BrowsingMode
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.setToolbarColors
+import java.util.UUID
 
 abstract class LibraryPageFragment<T> : Fragment() {
 
@@ -28,7 +29,8 @@ abstract class LibraryPageFragment<T> : Fragment() {
     protected fun openItemsInNewTab(private: Boolean = false, toUrl: (T) -> String?) {
         context?.components?.useCases?.tabsUseCases?.let { tabsUseCases ->
             selectedItems.asSequence().mapNotNull(toUrl).forEach { url ->
-                tabsUseCases.addTab.invoke(url, private = private)
+                tabsUseCases.addTab.invoke(url, private = private,
+                    contextId = if (private) UUID.randomUUID().toString() else null)
             }
         }
 
