@@ -73,3 +73,4 @@ jobs:
         with:
           path: gradle/build/app/outputs/apk/forkDebug/app-x86_64-forkDebug.apk
           name: ${{ env.VERSION_NAME }}-x86_64.apk
+
