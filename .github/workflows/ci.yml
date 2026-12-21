@@ -46,43 +46,30 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Build forkRelease variant of app
+      - name: Build forkDebug variant of app (debug-signed, coexists with official Iceraven)
         env:
           GRADLE_OPTS: -Dorg.gradle.jvmargs="-XX:MaxMetaspaceSize=4g -Xms1g -Xmx7g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/dev/stderr"
         run: |
-          /usr/bin/time -v ./gradlew app:assembleForkRelease -PversionName=${{ env.VERSION_NAME }} --stacktrace --no-daemon
+          /usr/bin/time -v ./gradlew app:assembleForkDebug -PversionName=${{ env.VERSION_NAME }} --stacktrace --no-daemon
 
       - name: Debug
         run: |
-          /usr/bin/ls -alh gradle/build/app/outputs/apk/forkRelease/
-
-      - name: Create signed APKs
-        uses: akliuxingyuan/sign-android-release@v2.0.1
-        with:
-          releaseDir: gradle/build/app/outputs/apk/forkRelease/
-          signingKey: ${{ secrets.DEBUG_SIGNING_KEY }}
-          keyAlias: ${{ secrets.DEBUG_ALIAS }}
-          keyStorePassword: ${{ secrets.DEBUG_KEY_STORE_PASSWORD }}
-          keyPassword: ${{ secrets.DEBUG_KEY_PASSWORD }}
-
-      - name: Debug
-        run: |
-          /usr/bin/ls -alh gradle/build/app/outputs/apk/forkRelease/
+          /usr/bin/ls -alh gradle/build/app/outputs/apk/forkDebug/
 
       - name: Upload arm64 apk
         uses: actions/upload-artifact@v7
         with:
-          path: gradle/build/app/outputs/apk/forkRelease/app-arm64-v8a-forkRelease.apk
+          path: gradle/build/app/outputs/apk/forkDebug/app-arm64-v8a-forkDebug.apk
           name: ${{ env.VERSION_NAME }}-arm64-v8a.apk
 
       - name: Upload armeabi apk
         uses: actions/upload-artifact@v7
         with:
-          path: gradle/build/app/outputs/apk/forkRelease/app-armeabi-v7a-forkRelease.apk
+          path: gradle/build/app/outputs/apk/forkDebug/app-armeabi-v7a-forkDebug.apk
           name: ${{ env.VERSION_NAME }}-armeabi-v7a.apk
 
       - name: Upload x86_64 apk
         uses: actions/upload-artifact@v7
         with:
-          path: gradle/build/app/outputs/apk/forkRelease/app-x86_64-forkRelease.apk
+          path: gradle/build/app/outputs/apk/forkDebug/app-x86_64-forkDebug.apk
           name: ${{ env.VERSION_NAME }}-x86_64.apk
