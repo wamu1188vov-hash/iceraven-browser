@@ -17,6 +17,7 @@ import mozilla.components.feature.tabs.TabsUseCases
 import mozilla.components.support.ktx.kotlin.isUrl
 import mozilla.components.support.ktx.kotlin.toNormalizedUrl
 import org.mozilla.fenix.components.AppStore
+import java.util.UUID
 
 /**
  * Use cases for handling loading a URL and performing a search.
@@ -75,6 +76,7 @@ class FenixBrowserUseCases(
                     url = url,
                     flags = flags,
                     private = private,
+            contextId = if (private) UUID.randomUUID().toString() else null,
                     historyMetadata = historyMetadata,
                     originalInput = searchTermOrURL,
                 )
@@ -144,6 +146,7 @@ class FenixBrowserUseCases(
             selectTab = selectTab,
             startLoading = startLoading,
             private = private,
+            contextId = if (private) UUID.randomUUID().toString() else null,
         )
     }
 
